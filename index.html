@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resource Allocator</title>
+    <meta name="description"
+        content="Smart Resource Allocation Framework Using ML, OS Scheduling, DBMS, and Greedy Algorithms">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Landing Page (Overlay) -->
+    <div id="landing-page" class="landing-container active">
+        <div class="landing-content">
+            <div class="logo-large">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h1>Smart Resource Allocator</h1>
+            <p>Optimize your workflows with cutting-edge OS scheduling, Greedy Algorithms, and predictive ML models for
+                dynamic resource allocation.</p>
+
+            <div class="landing-features">
+                <div class="feature-badge"><i class="fa-solid fa-layer-group"></i> OS Scheduling</div>
+                <div class="feature-badge"><i class="fa-solid fa-chart-line"></i> Greedy Optimization</div>
+                <div class="feature-badge"><i class="fa-solid fa-brain"></i> ML Ready</div>
+            </div>
+
+            <button id="get-started-btn" class="btn-primary btn-large">
+                <span>Start Allocating</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="landing-background">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="app-container hidden">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-microchip text-gradient"></i>
+                <h2>Smart Allocator</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-target="resources">
+                    <i class="fa-solid fa-server"></i>
+                    <span>Resources</span>
+                </a>
+                <a href="#" class="nav-item" data-target="tasks">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Task Allocation</span>
+                </a>
+                <a href="#" class="nav-item" data-target="simulation">
+                    <i class="fa-solid fa-code-branch"></i>
+                    <span>Simulation</span>
+                </a>
+                <a href="#" class="nav-item" data-target="analytics">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-target="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Logs & History</span>
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                <div class="user-info">
+                    <p class="name">Admin User</p>
+                    <p class="role">GOKUL S || CSE B || 2117240020107</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="topbar">
+                <div class="page-title">
+                    <h2 id="current-page-title">Dashboard Overview</h2>
+                    <p id="current-page-subtitle">Real-time system allocation metrics</p>
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge">3</span></button>
+
+                </div>
+            </header>
+
+            <div class="content-body wrapper">
+                <!-- DASHBOARD SECTION -->
+                <section id="dashboard" class="page-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-server"></i></div>
+                            <div class="stat-details">
+                                <p class="stat-label">Total Resources</p>
+                                <h3 class="stat-value" id="stat-total-res">24</h3>
+                            </div>
+                            <div class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +12%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-blue"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="stat-details">
+                                <p class="stat-label">Allocated</p>
+                                <h3 class="stat-value" id="stat-allocated">18</h3>
+                            </div>
+                            <div class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +5%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-green"><i class="fa-solid fa-check-circle"></i></div>
+                            <div class="stat-details">
+                                <p class="stat-label">Available</p>
+                                <h3 class="stat-value" id="stat-available">6</h3>
+                            </div>
+                            <div class="stat-trend negative"><i class="fa-solid fa-arrow-trend-down"></i> -2%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-purple"><i class="fa-solid fa-gauge-high"></i></div>
+                            <div class="stat-details">
+                                <p class="stat-label">Efficiency</p>
+                                <h3 class="stat-value" id="stat-efficiency">89%</h3>
+                            </div>
+                            <div class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Optimal</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card chart-card col-span-2">
+                            <div class="card-header">
+                                <h3>Resource Utilization</h3>
+                                <button class="icon-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="dashboardUtilizationChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card list-card">
+                            <div class="card-header">
+                                <h3>Active Tasks</h3>
+                                <a href="#" class="view-all">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <ul class="task-list" id="dashboard-task-list">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RESOURCES SECTION -->
+                <section id="resources" class="page-section hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Add New Resource</h3>
+                            <p class="subtitle">Enter resource details for allocation</p>
+                        </div>
+                        <div class="card-body">
+                            <form id="resource-form" class="modern-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Resource Name</label>
+                                        <input type="text" id="res-name" placeholder="e.g. Server Alpha" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Type</label>
+                                        <select id="res-type" required>
+                                            <option value="CPU">CPU Core</option>
+                                            <option value="Memory">Memory (RAM)</option>
+                                            <option value="Storage">Storage</option>
+                                            <option value="GPU">GPU</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Size / Capacity</label>
+                                        <input type="number" id="res-size" placeholder="e.g. 16 (GB/Cores)" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Priority</label>
+                                        <select id="res-priority">
+                                            <option value="High">High</option>
+                                            <option value="Medium" selected>Medium</option>
+                                            <option value="Low">Low</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Processing Time (ms)</label>
+                                        <input type="number" id="res-time" placeholder="e.g. 1500" required>
+                                    </div>
+                                    <div class="form-group btn-group ds-flex-end">
+                                        <button type="submit" class="btn-primary">Add Resource</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card mt-24">
+                        <div class="card-header">
+                            <h3>Available Resources</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Capacity</th>
+                                        <th>Priority</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resource-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TASKS SECTION -->
+                <section id="tasks" class="page-section hidden">
+                    <div class="dashboard-grid split-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Allocate Task</h3>
+                                <p class="subtitle">Assign a pending task to an available resource</p>
+                            </div>
+                            <div class="card-body">
+                                <form id="allocation-form" class="modern-form">
+                                    <div class="form-group">
+                                        <label>Task Name</label>
+                                        <input type="text" id="task-name" placeholder="e.g. Data Processing Job"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Required Capacity</label>
+                                        <input type="number" id="task-capacity" placeholder="e.g. 8" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Assign to Resource</label>
+                                        <select id="task-resource" required>
+                                            <option value="" disabled selected>Select an available resource</option>
+                                            <!-- Populated by JS -->
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn-primary full-width mt-16">Allocate Task <i
+                                            class="fa-solid fa-bolt"></i></button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Current Allocations</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="allocation-cards-container" class="allocation-cards">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SIMULATION SECTION -->
+                <section id="simulation" class="page-section hidden">
+                    <div class="card">
+                        <div class="card-header flex-between">
+                            <div>
+                                <h3>OS Scheduling & Optimization</h3>
+                                <p class="subtitle">Simulate resource allocation using various algorithms</p>
+                            </div>
+                            <div class="algo-controls">
+                                <select id="algorithm-select" class="modern-select">
+                                    <option value="fcfs">First Come First Serve (FCFS)</option>
+                                    <option value="sjf">Shortest Job First (SJF)</option>
+                                    <option value="priority">Priority Scheduling</option>
+                                    <option value="greedy">Greedy Optimization (Best Fit)</option>
+                                </select>
+                                <button id="run-sim-btn" class="btn-primary"><i class="fa-solid fa-play"></i> Run
+                                    Simulation</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Gantt Chart Outline -->
+                            <div class="gantt-container">
+                                <h4>Execution Timeline</h4>
+                                <div class="timeline" id="simulation-timeline">
+                                    <div class="timeline-placeholder">Select algorithms and run simulation to visualize
+                                        timeline.</div>
+                                </div>
+                            </div>
+
+                            <div class="simulation-details mt-24 hidden" id="sim-results">
+                                <h4>Simulation Results</h4>
+                                <div class="table-responsive mt-16">
+                                    <table class="modern-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Task</th>
+                                                <th>Burst Time</th>
+                                                <th>Waiting Time</th>
+                                                <th>Turnaround Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sim-table-body">
+                                            <!-- Populated by JS -->
+                                        </tbody>
+                                        <tfoot id="sim-table-foot">
+                                            <!-- Avg metrics -->
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANALYTICS SECTION -->
+                <section id="analytics" class="page-section hidden">
+                    <div class="dashboard-grid split-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Resource Usage by Type</h3>
+                            </div>
+                            <div class="card-body chart-container" style="position: relative; height:300px;">
+                                <canvas id="usageDoughnutChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Efficiency Trend (ML Predicted)</h3>
+                            </div>
+                            <div class="card-body chart-container" style="position: relative; height:300px;">
+                                <canvas id="efficiencyLineChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card col-span-2">
+                            <div class="card-header">
+                                <h3>Idle Time vs Execution Time</h3>
+                            </div>
+                            <div class="card-body chart-container" style="position: relative; height:300px;">
+                                <canvas id="idleBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HISTORY SECTION -->
+                <section id="history" class="page-section hidden">
+                    <div class="card">
+                        <div class="card-header flex-between">
+                            <div>
+                                <h3>Allocation Logs</h3>
+                                <p class="subtitle">History of all system task executions</p>
+                            </div>
+                            <div class="filter-group">
+                                <input type="text" placeholder="Search logs..." class="search-input">
+                                <button class="btn-secondary"><i class="fa-solid fa-filter"></i> Filter</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Log ID</th>
+                                        <th>Task Name</th>
+                                        <th>Resource Used</th>
+                                        <th>Algorithm</th>
+                                        <th>Date/Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
